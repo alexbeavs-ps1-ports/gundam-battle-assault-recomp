@@ -1,0 +1,59 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Gundam Battle Assault"
+id = "SLUS-01226"
+players = 2
+exe = "disc/SLUS_012.26"
+disc = "disc/Gundam Battle Assault (USA).cue"
+discs = ["disc/Gundam Battle Assault (USA).cue"]
+disc_serials = ["SLUS-01226"]
+load_address = "0x80010000"
+entry_pc = "0x800A2714"
+text_size = "0x000B3800"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Gundam Battle Assault (USA) (Track 1).bin"
+cue_name = "Gundam Battle Assault (USA).cue"
+boot_exe = "SLUS_012.26"
+known_sizes = [15015168]
+known_md5 = [
+  "a34568bab4538625e3142ed5fba079a9",
+]
+known_sha1 = [
+  "841c17d2972e221141f5e4d187152d44ddd62be3",
+]
+known_crc32 = [
+  "6be885cd",
+]
+
+[recompiler]
+bios_config = "psxrecomp/bios/SCPH1001.toml"
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+openbios = false
+bios_hle = false
+window_title = "Gundam Battle Assault Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 21
+required_disc_fp = "1bb66df34b91845c31508a2c158b411d52a560fb97b031447d1f9515a98e85d6"
